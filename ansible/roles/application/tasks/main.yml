@@ -1,0 +1,24 @@
+---
+- name: Create application directory
+  file:
+    path: "{{ app_directory }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0755"
+
+- name: Deploy index.html
+  template:
+    src: index.html.j2
+    dest: "{{ app_directory }}/index.html"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0644"
+
+- name: Set correct permissions
+  file:
+    path: "{{ app_directory }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    recurse: yes
