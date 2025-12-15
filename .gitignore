@@ -1,0 +1,88 @@
+=========================================================
+
+TERRAFORM IGNORE RULES (Infrastructure as Code)
+
+---------------------------------------------------------
+
+Terraform generates state files, plan files, and a local
+
+cache directory which MUST NOT be committed to Git.
+
+State Files (Source of Truth):
+
+NOTE: Production environments use S3/GCS for remote state,
+
+but ignoring local copies is always safer.
+
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate.backup
+
+State locking files
+
+*.tfstate.lock.info
+
+Local Cache and Modules Directory
+
+.terraform/
+
+Plan Files (binary files)
+
+*.tfplan
+*.tfplan.binary
+
+Crash logs
+
+crash.log
+crash.*.log
+
+CLI configuration files
+
+.terraformrc
+terraform.rc
+
+=========================================================
+
+ANSIBLE IGNORE RULES (Configuration Management)
+
+---------------------------------------------------------
+
+Ansible generates temporary files, logs, and sensitive
+
+files that should be ignored.
+
+Ansible Retry Files (Created when a playbook fails)
+
+These files contain host names that failed the last run.
+
+*.retry
+
+Vault Password Files (CRITICAL for security)
+
+Never commit files containing the vault key.
+
+*.vault-password
+vault-pass.txt
+.vault_key
+
+Local Cache
+
+.ansible/
+
+Log files (if configured)
+
+ansible.log
+
+Temporary/Backup files created by text editors (e.g., Vim)
+
+*~
+
+Python compiled files (if using custom modules or dynamic inventory scripts)
+
+*.pyc
+pycache/
+
+Output files from Ad-hoc commands or debugging
+
+output.txt
+temp_inventory.ini

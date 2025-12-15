@@ -1,0 +1,10 @@
+---
+#------- ansible/group_vars/all.yml -------
+---
+ansible_python_interpreter: /usr/bin/python3
+timezone: Asia/Kolkata
+ntp_enabled: true
+
+nginx_port: 80
+app_user: appuser
+app_directory: /var/www/app
