@@ -49,9 +49,9 @@ fi
 echo -e "${YELLOW}[3/5] Creating terraform.tfvars...${NC}"
 cat > terraform/terraform.tfvars <<EOF
 aws_region     = "$AWS_REGION"
-environment    = "prod"
-instance_count = 3
-instance_type  = "t3.small"
+environment    = "dev"
+instance_count = 1
+instance_type  = "t3.micro"
 key_name       = "$KEY_PAIR_NAME"
 EOF
 echo -e "${GREEN}✓ terraform.tfvars created${NC}"
